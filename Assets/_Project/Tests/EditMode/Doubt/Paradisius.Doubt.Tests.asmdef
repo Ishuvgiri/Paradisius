@@ -2,9 +2,7 @@
     "name": "Paradisius.Doubt.Tests",
     "rootNamespace": "Paradisius.Doubt.Tests",
     "references": [
-        "Paradisius.Doubt",
-        "UnityEngine.TestRunner",
-        "UnityEditor.TestRunner"
+        "Paradisius.Doubt"
     ],
     "optionalUnityReferences": [
         "TestAssemblies"

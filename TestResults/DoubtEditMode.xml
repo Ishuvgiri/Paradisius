@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="15" result="Passed" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.0940146">
+  <test-suite type="TestSuite" id="1000" name="TempUnityTests" fullname="TempUnityTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.094015" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1020" name="Paradisius.Doubt.Tests.dll" fullname="C:/Users/ishuv/OneDrive/Desktop/Paradisius/TempUnityTests/Library/ScriptAssemblies/Paradisius.Doubt.Tests.dll" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.078902" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="48332" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1021" name="Paradisius" fullname="Paradisius" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.077802" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1022" name="Doubt" fullname="Paradisius.Doubt" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.077429" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1023" name="Tests" fullname="Paradisius.Doubt.Tests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.077054" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1001" name="DoubtEngineTests" fullname="Paradisius.Doubt.Tests.DoubtEngineTests" classname="Paradisius.Doubt.Tests.DoubtEngineTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.065749" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1003" name="DeathCountIsTrackedPerObstacle" fullname="Paradisius.Doubt.Tests.DoubtEngineTests.DeathCountIsTrackedPerObstacle" methodname="DeathCountIsTrackedPerObstacle" classname="Paradisius.Doubt.Tests.DoubtEngineTests" runstate="Runnable" seed="918588310" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.039922" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1002" name="RetryPublishesScoredStateForObstacle" fullname="Paradisius.Doubt.Tests.DoubtEngineTests.RetryPublishesScoredStateForObstacle" methodname="RetryPublishesScoredStateForObstacle" classname="Paradisius.Doubt.Tests.DoubtEngineTests" runstate="Runnable" seed="505185620" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.002434" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1004" name="DoubtScoringTests" fullname="Paradisius.Doubt.Tests.DoubtScoringTests" classname="Paradisius.Doubt.Tests.DoubtScoringTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.008433" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1013" name="ExampleIsExtremeMashing" fullname="Paradisius.Doubt.Tests.DoubtScoringTests.ExampleIsExtremeMashing" methodname="ExampleIsExtremeMashing" classname="Paradisius.Doubt.Tests.DoubtScoringTests" runstate="Runnable" seed="1490980569" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.000443" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1012" name="ExampleScoresResolveToExpectedRoundedTier" fullname="Paradisius.Doubt.Tests.DoubtScoringTests.ExampleScoresResolveToExpectedRoundedTier" classname="Paradisius.Doubt.Tests.DoubtScoringTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.003470" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1005" name="ExampleScoresResolveToExpectedRoundedTier(1,8.0f,1,Protective)" fullname="Paradisius.Doubt.Tests.DoubtScoringTests.ExampleScoresResolveToExpectedRoundedTier(1,8.0f,1,Protective)" methodname="ExampleScoresResolveToExpectedRoundedTier" classname="Paradisius.Doubt.Tests.DoubtScoringTests" runstate="Runnable" seed="506999265" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.000859" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1006" name="ExampleScoresResolveToExpectedRoundedTier(4,1.0f,5,AngryManipulation)" fullname="Paradisius.Doubt.Tests.DoubtScoringTests.ExampleScoresResolveToExpectedRoundedTier(4,1.0f,5,AngryManipulation)" methodname="ExampleScoresResolveToExpectedRoundedTier" classname="Paradisius.Doubt.Tests.DoubtScoringTests" runstate="Runnable" seed="313281570" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.000266" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1007" name="ExampleScoresResolveToExpectedRoundedTier(4,4.0f,5,AngryManipulation)" fullname="Paradisius.Doubt.Tests.DoubtScoringTests.ExampleScoresResolveToExpectedRoundedTier(4,4.0f,5,AngryManipulation)" methodname="ExampleScoresResolveToExpectedRoundedTier" classname="Paradisius.Doubt.Tests.DoubtScoringTests" runstate="Runnable" seed="982501537" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.000317" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1008" name="ExampleScoresResolveToExpectedRoundedTier(4,8.0f,4,Assertive)" fullname="Paradisius.Doubt.Tests.DoubtScoringTests.ExampleScoresResolveToExpectedRoundedTier(4,8.0f,4,Assertive)" methodname="ExampleScoresResolveToExpectedRoundedTier" classname="Paradisius.Doubt.Tests.DoubtScoringTests" runstate="Runnable" seed="610919917" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.000137" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1009" name="ExampleScoresResolveToExpectedRoundedTier(3,5.0f,4,Assertive)" fullname="Paradisius.Doubt.Tests.DoubtScoringTests.ExampleScoresResolveToExpectedRoundedTier(3,5.0f,4,Assertive)" methodname="ExampleScoresResolveToExpectedRoundedTier" classname="Paradisius.Doubt.Tests.DoubtScoringTests" runstate="Runnable" seed="2126693542" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.000115" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1010" name="ExampleScoresResolveToExpectedRoundedTier(7,12.0f,7,Begging)" fullname="Paradisius.Doubt.Tests.DoubtScoringTests.ExampleScoresResolveToExpectedRoundedTier(7,12.0f,7,Begging)" methodname="ExampleScoresResolveToExpectedRoundedTier" classname="Paradisius.Doubt.Tests.DoubtScoringTests" runstate="Runnable" seed="726120005" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.000099" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1011" name="ExampleScoresResolveToExpectedRoundedTier(2,0.5f,4,Assertive)" fullname="Paradisius.Doubt.Tests.DoubtScoringTests.ExampleScoresResolveToExpectedRoundedTier(2,0.5f,4,Assertive)" methodname="ExampleScoresResolveToExpectedRoundedTier" classname="Paradisius.Doubt.Tests.DoubtScoringTests" runstate="Runnable" seed="2092810840" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.000118" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1015" name="NegativeRetryDelayClampsToZero" fullname="Paradisius.Doubt.Tests.DoubtScoringTests.NegativeRetryDelayClampsToZero" methodname="NegativeRetryDelayClampsToZero" classname="Paradisius.Doubt.Tests.DoubtScoringTests" runstate="Runnable" seed="264072896" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.000213" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1019" name="RoundScoreUsesAwayFromZero" fullname="Paradisius.Doubt.Tests.DoubtScoringTests.RoundScoreUsesAwayFromZero" classname="Paradisius.Doubt.Tests.DoubtScoringTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.000919" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1016" name="RoundScoreUsesAwayFromZero(2.5f,3)" fullname="Paradisius.Doubt.Tests.DoubtScoringTests.RoundScoreUsesAwayFromZero(2.5f,3)" methodname="RoundScoreUsesAwayFromZero" classname="Paradisius.Doubt.Tests.DoubtScoringTests" runstate="Runnable" seed="1516185982" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.000309" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1017" name="RoundScoreUsesAwayFromZero(3.5f,4)" fullname="Paradisius.Doubt.Tests.DoubtScoringTests.RoundScoreUsesAwayFromZero(3.5f,4)" methodname="RoundScoreUsesAwayFromZero" classname="Paradisius.Doubt.Tests.DoubtScoringTests" runstate="Runnable" seed="95310840" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.000084" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1018" name="RoundScoreUsesAwayFromZero(2.4f,2)" fullname="Paradisius.Doubt.Tests.DoubtScoringTests.RoundScoreUsesAwayFromZero(2.4f,2)" methodname="RoundScoreUsesAwayFromZero" classname="Paradisius.Doubt.Tests.DoubtScoringTests" runstate="Runnable" seed="1177805890" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.000066" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1014" name="ZoneBoundariesUseConfiguredCutoffs" fullname="Paradisius.Doubt.Tests.DoubtScoringTests.ZoneBoundariesUseConfiguredCutoffs" methodname="ZoneBoundariesUseConfiguredCutoffs" classname="Paradisius.Doubt.Tests.DoubtScoringTests" runstate="Runnable" seed="1075540556" result="Passed" start-time="2026-11-25 03:13:57Z" end-time="2026-11-25 03:13:57Z" duration="0.000347" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:\Users\ishuv\OneDrive\Desktop\Paradisius\TempUnityTests\test-results.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
