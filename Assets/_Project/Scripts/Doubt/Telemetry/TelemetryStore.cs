@@ -14,6 +14,10 @@ namespace Paradisius.Doubt
         /// <summary>Gets the completed-floor records.</summary>
         public List<FloorRecord> Floors { get; } = new List<FloorRecord>();
 
+        private int currentFloorDeathCount;
+        private DoubtTier currentFloorHighestTier;
+        private bool currentFloorHasTier;
+
         /// <summary>
         /// Records or initializes an attempt for an obstacle.
         /// </summary>
@@ -31,6 +35,7 @@ namespace Paradisius.Doubt
             ObstacleRecord record = GetOrCreateObstacle(obstacleId);
             record.DeathCount++;
             record.AttemptCount++;
+            currentFloorDeathCount++;
         }
 
         /// <summary>
@@ -58,17 +63,41 @@ namespace Paradisius.Doubt
         }
 
         /// <summary>
-        /// Records a completed floor.
+        /// Records the highest Doubt tier reached on the current floor.
         /// </summary>
-        public void CompleteFloor(string floorId, DoubtTier tier, float time)
+        public void RecordDoubtTier(DoubtTier tier)
         {
-            int failCount = 0;
-            foreach (ObstacleRecord record in Obstacles.Values)
+            if (!currentFloorHasTier || (int)tier > (int)currentFloorHighestTier)
             {
-                failCount += record.DeathCount;
+                currentFloorHighestTier = tier;
+                currentFloorHasTier = true;
             }
+        }
 
-            Floors.Add(new FloorRecord(floorId, failCount, tier, time));
+        /// <summary>
+        /// Records a completed floor and resets floor-scoped counters.
+        /// </summary>
+        public FloorRecord CompleteFloor(string floorId, float time)
+        {
+            DoubtTier highestTier = currentFloorHasTier
+                ? currentFloorHighestTier
+                : DoubtTier.Protective;
+            var floor = new FloorRecord(floorId, currentFloorDeathCount, highestTier, time);
+            Floors.Add(floor);
+
+            currentFloorDeathCount = 0;
+            currentFloorHighestTier = DoubtTier.Protective;
+            currentFloorHasTier = false;
+            return floor;
+        }
+
+        /// <summary>
+        /// Records the supplied tier and completes the floor.
+        /// </summary>
+        public FloorRecord CompleteFloor(string floorId, DoubtTier tier, float time)
+        {
+            RecordDoubtTier(tier);
+            return CompleteFloor(floorId, time);
         }
 
         /// <summary>

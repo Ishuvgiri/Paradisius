@@ -13,12 +13,14 @@ namespace Paradisius.Doubt.Tests
         private GameObject gameObject;
         private DoubtEngine engine;
         private List<DoubtState> publishedStates;
+        private FloorRecord publishedFloorSummary;
 
         [SetUp]
         public void SetUp()
         {
             publishedStates = new List<DoubtState>();
             DoubtEngine.OnDoubtStateChanged += CaptureState;
+            DoubtEngine.OnFloorSummaryRecorded += CaptureFloorSummary;
             gameObject = new GameObject("DoubtEngineTests");
             engine = gameObject.AddComponent<DoubtEngine>();
             DialogueSelector selector = gameObject.AddComponent<DialogueSelector>();
@@ -31,6 +33,7 @@ namespace Paradisius.Doubt.Tests
         public void TearDown()
         {
             DoubtEngine.OnDoubtStateChanged -= CaptureState;
+            DoubtEngine.OnFloorSummaryRecorded -= CaptureFloorSummary;
             Object.DestroyImmediate(gameObject);
         }
 
@@ -63,9 +66,29 @@ namespace Paradisius.Doubt.Tests
             Assert.That(publishedStates[1].Tier, Is.EqualTo(DoubtTier.Assertive));
         }
 
+        [Test]
+        public void FloorCompletionPublishesRecordedSummary()
+        {
+            engine.OnPlayerDied("saw");
+            engine.OnPlayerRetried("saw", 0.5f);
+
+            engine.OnFloorCompleted("floor-1", 42f);
+
+            Assert.That(publishedFloorSummary, Is.Not.Null);
+            Assert.That(publishedFloorSummary.FloorId, Is.EqualTo("floor-1"));
+            Assert.That(publishedFloorSummary.FailCount, Is.EqualTo(1));
+            Assert.That(publishedFloorSummary.TierReached, Is.EqualTo(DoubtTier.Assertive));
+            Assert.That(publishedFloorSummary.CompletionTime, Is.EqualTo(42f));
+        }
+
         private void CaptureState(DoubtState state)
         {
             publishedStates.Add(state);
+        }
+
+        private void CaptureFloorSummary(FloorRecord floor)
+        {
+            publishedFloorSummary = floor;
         }
     }
 }
