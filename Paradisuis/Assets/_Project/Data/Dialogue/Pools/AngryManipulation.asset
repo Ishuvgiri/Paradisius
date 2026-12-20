@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 890769c9578dc074a84d4e9762517103, type: 3}
+  m_Name: AngryManipulation
+  m_EditorClassIdentifier: Paradisius.Doubt::Paradisius.Doubt.DialoguePool
+  lines:
+  - Stop. You're doing it again, throwing yourself at something you'll ruin.
+  - You think a tower forgives people like you? Look at this jump. Look at yourself.
+  - I'm the only one still telling you the truth, and you won't even listen.
+  - They stopped waiting for you. I'm the only one who didn't.
+  - Every attempt proves it. You were never going to be enough.

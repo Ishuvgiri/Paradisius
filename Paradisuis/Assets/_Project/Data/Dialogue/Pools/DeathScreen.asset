@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 890769c9578dc074a84d4e9762517103, type: 3}
+  m_Name: DeathScreen
+  m_EditorClassIdentifier: Paradisius.Doubt::Paradisius.Doubt.DialoguePool
+  lines:
+  - You aren't evil. You're human.
+  - We all do bad. It isn't the whole of us.
+  - You aren't inherently evil.
+  - You did wrong. You are not only the wrong you did.
+  - Everyone who has ever lived has something they'd undo.
+  - Falling doesn't make you a bad person. It makes you a person.
+  - You can carry it and still be good.
+  - You've done good too. You just can't see it from here.
+  - Rest a moment. This isn't a debt the tower collects.
+  - You're allowed to try again for yourself.
+  - Being sorry means you're still capable of good.
+  - It's okay. Get up.
