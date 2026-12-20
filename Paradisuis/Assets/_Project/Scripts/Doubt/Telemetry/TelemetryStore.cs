@@ -14,6 +14,9 @@ namespace Paradisius.Doubt
         /// <summary>Gets the completed-floor records.</summary>
         public List<FloorRecord> Floors { get; } = new List<FloorRecord>();
 
+        /// <summary>Gets the number of times the player chose to stay on Paradisius.</summary>
+        public int StayCount { get; private set; }
+
         private int currentFloorDeathCount;
         private DoubtTier currentFloorHighestTier;
         private bool currentFloorHasTier;
@@ -72,6 +75,14 @@ namespace Paradisius.Doubt
                 currentFloorHighestTier = tier;
                 currentFloorHasTier = true;
             }
+        }
+
+        /// <summary>
+        /// Records a choice to stay on the current floor.
+        /// </summary>
+        public void RecordStay()
+        {
+            StayCount++;
         }
 
         /// <summary>

@@ -23,6 +23,13 @@ namespace Paradisius.Doubt
         [SerializeField] private DialoguePool deathScreenPool;
 
         private readonly TelemetryStore telemetryStore = new TelemetryStore();
+        private DoubtTier? tierCap;
+        private bool successPoolIsPraise;
+
+        /// <summary>
+        /// Published whenever the engine selects a dialogue line.
+        /// </summary>
+        public static event Action<string, LineKind> OnLinePlayed;
 
         /// <summary>
         /// Published once whenever a retry produces a computed Doubt state.
@@ -35,12 +42,45 @@ namespace Paradisius.Doubt
         public static event Action<FloorRecord> OnFloorSummaryRecorded;
 
         /// <summary>
+        /// Sets the maximum tier, or removes the cap when null.
+        /// </summary>
+        public void SetTierCap(DoubtTier? cap)
+        {
+            tierCap = cap;
+        }
+
+        /// <summary>
+        /// Replaces the Success pool with a level-specific praise pool.
+        /// </summary>
+        public void SetSuccessPool(DialoguePool pool)
+        {
+            successPool = pool;
+            successPoolIsPraise = true;
+        }
+
+        /// <summary>
+        /// Records an attempt when the player enters an obstacle section.
+        /// </summary>
+        public void RecordAttempt(string obstacleId)
+        {
+            telemetryStore.RecordAttempt(obstacleId);
+        }
+
+        /// <summary>
+        /// Records a choice to stay on Paradisius.
+        /// </summary>
+        public void RecordStay()
+        {
+            telemetryStore.RecordStay();
+        }
+
+        /// <summary>
         /// Records a death and plays a line from the DeathScreen pool.
         /// </summary>
         public void OnPlayerDied(string obstacleId)
         {
             telemetryStore.RecordDeath(obstacleId);
-            ShowLine(deathScreenPool);
+            ShowLine(deathScreenPool, LineKind.DeathScreen);
         }
 
         /// <summary>
@@ -53,17 +93,27 @@ namespace Paradisius.Doubt
 
             float rawScore = DoubtScoring.Score(record.DeathCount, retryDelay, config);
             int roundedScore = DoubtScoring.RoundScore(rawScore);
+            float urgency = DoubtScoring.RetryUrgency(retryDelay, config);
             DoubtTier tier = DoubtScoring.GetTier(roundedScore, config);
+            if (tierCap.HasValue && (int)tier > (int)tierCap.Value)
+            {
+                tier = tierCap.Value;
+            }
+
             bool extremeMashing = DoubtScoring.IsExtremeMashing(retryDelay, config);
             telemetryStore.RecordDoubtTier(tier);
 
             DialoguePool selectedPool = extremeMashing
                 ? extremeMashingPool
                 : GetTierPool(tier);
-            ShowLine(selectedPool);
+            LineKind lineKind = extremeMashing ? LineKind.ExtremeMashing : LineKind.Tier;
+            ShowLine(selectedPool, lineKind);
 
             var state = new DoubtState(
                 obstacleId,
+                record.DeathCount,
+                retryDelay,
+                urgency,
                 rawScore,
                 roundedScore,
                 tier,
@@ -82,7 +132,8 @@ namespace Paradisius.Doubt
 
             if (firstTry || completionTime < config.FastClearThreshold)
             {
-                ShowLine(successPool);
+                LineKind lineKind = successPoolIsPraise ? LineKind.Praise : LineKind.Success;
+                ShowLine(successPool, lineKind);
             }
         }
 
@@ -108,12 +159,13 @@ namespace Paradisius.Doubt
             }
         }
 
-        private void ShowLine(DialoguePool pool)
+        private void ShowLine(DialoguePool pool, LineKind lineKind)
         {
             string line = dialogueSelector.PickLine(pool);
             if (!string.IsNullOrEmpty(line))
             {
                 Debug.Log("[Doubt] " + line);
+                OnLinePlayed?.Invoke(line, lineKind);
             }
         }
 
