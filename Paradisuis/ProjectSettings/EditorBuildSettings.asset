@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/_Project/Scenes/Paradisius.unity
+    guid: d8c74f94911bdc54b9d642dabb6849ae
+  - enabled: 1
+    path: Assets/_Project/Scenes/Floors/Floor1.unity
+    guid: b043b37ac6400d6429232ddf476f4e33
+  m_configObjects: {}
+  m_UseUCBPForAssetBundles: 0
