@@ -55,5 +55,13 @@ namespace Paradisius.Doubt
             float scaleMultiplier = Mathf.Max(0f, floorProgressCurve.Evaluate(floorProgress));
             targetScale = baseScale * scaleMultiplier;
         }
+
+        /// <summary>
+        /// Sets a scale multiplier from the active floor settings.
+        /// </summary>
+        public void SetFloorScale(float scale)
+        {
+            targetScale = baseScale * Mathf.Max(0f, scale);
+        }
     }
 }
