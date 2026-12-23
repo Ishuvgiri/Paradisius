@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 890769c9578dc074a84d4e9762517103, type: 3}
+  m_Name: Success
+  m_EditorClassIdentifier: Paradisius.Doubt::Paradisius.Doubt.DialoguePool
+  lines:
+  - Luck. That's all that was.
+  - Fast, sure. Don't mistake luck for skill.
+  - Well done. It doesn't change what you did.
+  - A good jump. Don't expect anyone to count it.
+  - Don't mistake one clean climb for a clean slate.

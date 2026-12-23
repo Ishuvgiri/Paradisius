@@ -30,6 +30,11 @@ namespace Paradisius.Doubt
         public static event Action<DoubtState> OnDoubtStateChanged;
 
         /// <summary>
+        /// Published after a completed-floor summary has been recorded.
+        /// </summary>
+        public static event Action<FloorRecord> OnFloorSummaryRecorded;
+
+        /// <summary>
         /// Records a death and plays a line from the DeathScreen pool.
         /// </summary>
         public void OnPlayerDied(string obstacleId)
@@ -50,6 +55,7 @@ namespace Paradisius.Doubt
             int roundedScore = DoubtScoring.RoundScore(rawScore);
             DoubtTier tier = DoubtScoring.GetTier(roundedScore, config);
             bool extremeMashing = DoubtScoring.IsExtremeMashing(retryDelay, config);
+            telemetryStore.RecordDoubtTier(tier);
 
             DialoguePool selectedPool = extremeMashing
                 ? extremeMashingPool
@@ -78,6 +84,15 @@ namespace Paradisius.Doubt
             {
                 ShowLine(successPool);
             }
+        }
+
+        /// <summary>
+        /// Records and publishes the summary for a completed floor.
+        /// </summary>
+        public void OnFloorCompleted(string floorId, float completionTime)
+        {
+            FloorRecord floor = telemetryStore.CompleteFloor(floorId, completionTime);
+            OnFloorSummaryRecorded?.Invoke(floor);
         }
 
         private void Awake()

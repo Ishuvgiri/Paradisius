@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 890769c9578dc074a84d4e9762517103, type: 3}
+  m_Name: Intro
+  m_EditorClassIdentifier: Paradisius.Doubt::Paradisius.Doubt.DialoguePool
+  lines:
+  - They say there is a tower that forgives every sin.
+  - You have a list. It is long. You have never once added anything good to it.
+  - So you came. Because forgiveness has to come from somewhere, and it was never
+    going to come from you.
+  - Welcome to Paradisius. Take your time. Nothing here can hurt you.

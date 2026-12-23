@@ -1,0 +1,81 @@
+You are helping me build LEVEL 1 of "Paradisius", a Unity 2.5D precision platformer (C#, recent Unity LTS, no third-party packages besides TextMeshPro). This level is called PARADISIUS and is the tutorial / comfort zone. Follow this spec exactly.
+
+I have ALREADY built the Doubt engine (namespace Paradisius.Doubt, files DoubtTier, DoubtConfig, DoubtState, DoubtScoring, ObstacleRecord, FloorRecord, TelemetryStore, DialoguePool, DialogueSelector, DoubtEngine, DoubtUIScaler, LightingController, DoubtScoringTests). Read those scripts first. Reuse them. Do NOT rewrite or duplicate them; only make the small additions listed in STEP 1. Do not add machine learning, procedural generation, networking or a database. Keep code simple, readable, with XML doc comments.
+
+## HOW TO WORK
+- One class per .cs file, filename = class name. Never combine scripts.
+- Namespaces: Paradisius.Core, Paradisius.Player, Paradisius.Hazards, Paradisius.Level, Paradisius.UI. Doubt additions stay in Paradisius.Doubt.
+- Follow the folder structure already in Assets/_Project (Scripts/Core, Player, Hazards, Level, UI, Doubt/...). Add .gitkeep to empty folders.
+- Build in the steps at the bottom, ONE step at a time. After each step stop, list the files you made, tell me exactly what to do in the Unity editor, and wait for my confirmation.
+- Anything that needs the Unity editor (scenes, prefabs, ScriptableObject assets, scene wiring) you cannot do. Give me a numbered checklist for it instead. Never claim a scene exists when you only wrote scripts.
+
+## THE STORY (context for tone; do not change any text)
+The protagonist is a deeply human man who has done bad things and forgotten his good ones. He is driven by guilt: he believes he has failed everyone. A myth says a tower forgives every sin, so he climbs it. DOUBT is the narrator: a voice that exploits his guilt ("you already failed everyone else, are you sure you want to fail yourself too?"). The death screen is a separate, sincere, kind voice ("you aren't evil, you're human"). Doubt speaks on the NEXT attempt after a death, never on the death screen itself.
+PARADISIUS is the comfort zone: very easy, bright, warm, Doubt PRAISES him and keeps him comfortable. Comfort here is a prison with no locked door: he is free to leave but is tempted to stay. At the exit Doubt asks why he would leave. Staying just reloads Paradisius. Climbing loads Floor 1. The tower gets darker and the Doubt dialogue box smaller as he climbs; Paradisius is the brightest and the box is at its LARGEST.
+
+## DIALOGUE DATA (already written, do not invent or rewrite lines)
+All text is in the file Doubt_Dialogue_Level1.csv (columns: pool, order, text). I will put it in Assets/_Project/Data/Dialogue/. Pools:
+Protective, Assertive, AngryManipulation, Begging (tier pools), ExtremeMashing (T < 1s override), Success (later floors: reframes wins as luck), Praise (Paradisius only: Doubt flatters), DeathScreen (kind voice), and ordered sequences: Intro, ExitQuestion, ExitStay, ExitClimb (use the `order` column; 0 means unordered/random).
+If a line is missing from the CSV, use the placeholder "[MISSING LINE: <pool>]" and tell me. Never write your own story text.
+
+## LEVEL 1 DESIGN: PARADISIUS
+Style: 2.5D. Gameplay locked to the X/Y plane (Z fixed at 0), 3D geometry, perspective camera that follows the player on X/Y with a little smoothing. Greybox it with Unity primitives/ProBuilder for now (cubes, planes). I will replace the art later.
+Length: about 70 units, left to right. Mood: bright warm daylight, pastel sky, soft directional light, no fog. Safe feeling. Death is rare and cheap.
+Player (tunable values exposed in the Inspector): move speed 6, max jump length about 5.5 units, jump height about 2.2, coyote time 0.1s, jump buffer 0.1s, dash about 4 units with 0.8s cooldown (unlocked at p05). Rigidbody with Z position and all rotations frozen. Controls: A/D or arrows, Space jump, Left Shift dash, R retry.
+
+Obstacle sections (each has an obstacleId used by telemetry; a checkpoint sits after each):
+- p01_walk: flat ground, about 12 units. Teaches moving. Praise on clear.
+- p02_small_gap: one gap about 2 units wide with a kill zone below. Teaches jump.
+- p03_steps: three ascending platforms (height 1, 2, 3). Teaches jump height.
+- p04_double_gap: two gaps about 3 units wide with a landing platform between. Teaches air control.
+- p05_dash_gap: one gap about 8 units wide. Needs a dash. Show the prompt "Shift to dash" when the player approaches.
+- p06_spikes: three static spike clusters on the ground, each hop-able. Teaches hazards.
+- p07_finale: a short combination of a small gap, a step and spikes. The "graduation" jump.
+- p08_exit_gate: a bright open archway at the end. Not locked. Triggers the exit question.
+Keep every section generous. Paradisius must be very hard to fail. Later floors will be much harder.
+
+## CORE LOOP (the important part)
+1. Player enters a section: TelemetryStore.RecordAttempt(obstacleId).
+2. Player dies (kill zone or hazard): record the death, stop the player, show the DeathScreen UI with a random DeathScreen-pool line (no immediate repeat) and the text "Press R". Start a RetryTimer at that moment using unscaled time.
+3. Player presses R: stop the timer. T = seconds from death to R. Respawn at the last checkpoint, then call DoubtEngine.OnPlayerRetried(obstacleId, T). Doubt's line (tier pool, or ExtremeMashing if T < 1) shows in the Doubt dialogue box after the respawn.
+4. Player clears a section: DoubtEngine.OnObstacleCleared(obstacleId, completionTime). In Paradisius the clear line comes from the Praise pool. In later floors it comes from the Success pool.
+5. Paradisius caps the tier at Protective (see STEP 1), so even repeated failure here only gets gentle concern, never anger.
+D (deaths on the current obstacle) is tracked per obstacle by TelemetryStore. T is ONLY the death-to-retry delay.
+
+## FILES
+STEP 1 additions to the Doubt engine (Scripts/Doubt/...):
+- DoubtEngine: add `public void SetTierCap(DoubtTier? cap)` and `public void SetSuccessPool(DialoguePool pool)` so the level can swap Praise in for Success. Apply the cap to the computed tier. Add `public static event Action<string, LineKind> OnLinePlayed` (new enum LineKind: Tier, ExtremeMashing, Success, Praise, DeathScreen). Publish the chosen line text so the dialogue UI can show it.
+- RetryTimer (plain C# class, no UnityEngine): Begin(float now), End(float now) returns max(0, now - begin), IsRunning.
+- Editor/DialogueCsvImporter.cs (Editor-only, with its own Paradisius.Doubt.Editor.asmdef): menu item "Paradisius/Import Dialogue CSV". Reads Data/Dialogue/Doubt_Dialogue_Level1.csv and creates or updates one DialoguePool asset per pool name, keeping order. Handles quoted commas and apostrophes. Reports the number of lines per pool in the console.
+- Tests/EditMode/Doubt/RetryTimerTests.cs and tests for the tier cap (cap Protective with a score that would be Begging returns Protective; cap null changes nothing).
+
+STEP 2 Player (Scripts/Player):
+- IPlayerInput (interface: Horizontal, JumpPressed, DashPressed, RetryPressed) and KeyboardPlayerInput (legacy Input Manager implementation).
+- PlayerController25D: Rigidbody movement, variable-height jump, coyote time, jump buffer, dash, grounded check, Z lock. Exposes Die() and Respawn(Vector3), and a PlayerDied event.
+- Hazards/KillZone: trigger volume that tells the player to die. Hazards/SpikeHazard reuses it.
+
+STEP 3 Level + flow (Scripts/Core, Scripts/Level):
+- Level/ObstacleSection: serialized obstacleId, start trigger, end trigger. Raises attempt on entry (and again after each respawn into it), clear on exit with completion time and firstTry flag. Reports to DoubtEngine/TelemetryStore.
+- Core/Checkpoint and Core/CheckpointManager: last checkpoint position, set by trigger.
+- Core/GameFlowController: small state machine (Intro, Playing, Dead, Dialogue, Choice). Owns the RetryTimer, the death-to-retry flow in CORE LOOP, and input blocking during intro/choice.
+- Level/ParadisiusLevelController: on load sets the tier cap to Protective, swaps in the Praise pool, sets floor index 0 (brightest, largest dialogue box), plays the Intro sequence, then enables the player.
+- Level/ExitGate: when the player enters it, run the ExitQuestion sequence then show the choice. Records the floor with TelemetryStore.CompleteFloor.
+- Level/FloorSettings (ScriptableObject): floorIndex, totalFloors, darkness 0..1, dialogueBoxScale curve key. Paradisius uses darkness 0 and the largest box. This is what DoubtUIScaler and LightingController read.
+
+STEP 4 UI (Scripts/UI, TextMeshPro):
+- DoubtDialogueUI: listens to DoubtEngine.OnLinePlayed. Shows the line in the Doubt box with a typewriter effect at 168 WPM (five characters per word), then fades after 4 seconds. Never queues more than one line; a new line replaces the old one. Doubt box is large in Paradisius.
+- DeathScreenUI: full-screen soft overlay with the kind line, "Press R", fades in over 0.4s. Not red, not harsh.
+- IntroSequenceUI: shows the Intro lines one at a time on a dark-to-light fade; any key advances.
+- ChoicePromptUI: two buttons, "Stay" and "Climb". Stay reloads Paradisius and plays ExitStay (increment a stayCount in TelemetryStore for later). Climb plays ExitClimb and loads the Floor 1 scene (a stub scene I will make; load by name from a serialized string).
+
+STEP 5 Scene (you write NO scene file): give me a numbered editor checklist to build Scenes/Paradisius.unity: hierarchy, which prefabs to create (Player, KillZone, Checkpoint, Spike, ExitGate, DoubtCanvas, DeathScreenCanvas), where each component goes, the camera setup (perspective, follow, Z offset), the directional light and ambient settings for Paradisius, and the list of Inspector references to wire. Include the exact positions of the 8 sections from LEVEL 1 DESIGN.
+
+STEP 6 Playtest checklist: how to test each path (clear without dying, die once and retry slowly, die and mash R under 1 second, die 8 times on p02 and confirm the tier never exceeds Protective, stay, climb). Include a debug overlay script (DoubtDebugOverlay, toggled by F1) that shows D, T, U, S, roundedS, tier and the last line, so I can capture screenshots for my report.
+
+## BUILD ORDER (stop and wait for my confirmation after each step)
+Step 1: Doubt additions, RetryTimer, CSV importer and tests
+Step 2: Player and hazards
+Step 3: Level and flow scripts
+Step 4: UI scripts
+Step 5: Scene editor checklist
+Step 6: Debug overlay and playtest checklist

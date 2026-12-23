@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Paradisius.Doubt
 {
     /// <summary>
-    /// Smoothly scales the Doubt dialogue box in response to published state.
+    /// Smoothly scales the Doubt dialogue box as floor progress changes.
     /// </summary>
     [RequireComponent(typeof(RectTransform))]
     public class DoubtUIScaler : MonoBehaviour
@@ -25,23 +25,19 @@ namespace Paradisius.Doubt
             }
 
             baseScale = dialogueBox.localScale;
-            targetScale = baseScale;
-        }
-
-        private void OnEnable()
-        {
-            DoubtEngine.OnDoubtStateChanged += HandleDoubtStateChanged;
-        }
-
-        private void OnDisable()
-        {
-            DoubtEngine.OnDoubtStateChanged -= HandleDoubtStateChanged;
+            SetFloorProgress(floorProgress);
         }
 
         private void Update()
         {
             if (dialogueBox != null)
             {
+                if (smoothing <= 0f)
+                {
+                    dialogueBox.localScale = targetScale;
+                    return;
+                }
+
                 float blend = 1f - Mathf.Exp(-smoothing * Time.deltaTime);
                 dialogueBox.localScale = Vector3.Lerp(
                     dialogueBox.localScale,
@@ -58,11 +54,6 @@ namespace Paradisius.Doubt
             floorProgress = Mathf.Clamp01(progress);
             float scaleMultiplier = Mathf.Max(0f, floorProgressCurve.Evaluate(floorProgress));
             targetScale = baseScale * scaleMultiplier;
-        }
-
-        private void HandleDoubtStateChanged(DoubtState state)
-        {
-            SetFloorProgress(floorProgress);
         }
     }
 }

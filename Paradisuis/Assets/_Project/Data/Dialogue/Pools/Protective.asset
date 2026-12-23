@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 890769c9578dc074a84d4e9762517103, type: 3}
+  m_Name: Protective
+  m_EditorClassIdentifier: Paradisius.Doubt::Paradisius.Doubt.DialoguePool
+  lines:
+  - You've let people down before. I just don't want to watch you fall again.
+  - Careful. You've broken things before by trying too hard.
+  - That's one more fall. You know how these things usually end for you.
+  - Maybe sit this one out. You've never been good at finishing what matters.
+  - You're tired, and you've been tired for a long time. Let me carry this one.
