@@ -1,0 +1,6 @@
+Kenney Particle Pack: flame_01.png
+Kenney Particle Pack: flame_05.png
+Kenney Particle Pack: light_01.png
+Source: https://kenney.nl/assets/particle-pack
+License: CC0 1.0 Universal
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
